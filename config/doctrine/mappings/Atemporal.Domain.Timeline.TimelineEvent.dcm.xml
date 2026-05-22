@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                                      https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="Atemporal\Domain\Timeline\TimelineEvent" table="timeline_events">
+
+        <id name="id" type="timeline_event_id" column="id"/>
+
+        <field name="title" type="content_snippet" column="title"/>
+
+        <field name="description" type="content_snippet" column="description" nullable="true"/>
+
+        <embedded name="occurredAt" class="Atemporal\Domain\Shared\HistoricalDate" column-prefix="occurred_at_"/>
+
+        <many-to-one field="topic" target-entity="Atemporal\Domain\Topic\Topic" inversed-by="events">
+            <join-column name="topic_slug" referenced-column-name="slug" nullable="false" on-delete="CASCADE"/>
+        </many-to-one>
+
+    </entity>
+
+</doctrine-mapping>

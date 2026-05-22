@@ -1,0 +1,29 @@
+{
+    "name": "caciano/atemporal",
+    "description": "História visual e rápida de qualquer coisa — Domain Model core.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "doctrine/dbal": "^4.2",
+        "doctrine/orm": "^3.3",
+        "symfony/cache": "^7.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Atemporal\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Atemporal\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
